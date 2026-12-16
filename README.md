@@ -8,7 +8,30 @@ App parceiro da Nuvemshop que descobre de quanto em quanto tempo cada cliente re
 
 Node 20+ / TypeScript, Express, Postgres, `node-cron` (rodada diária às 10h, horário de Brasília), WhatsApp Business Cloud API e Claude (opcional) para sugerir produtos de recompra. O painel é HTML e JS puro, servido pelo próprio app.
 
-## Como rodar
+## Ver o app funcionando (modo demonstração)
+
+Dá para ver o fluxo inteiro sem credenciais da Nuvemshop nem da Meta. O demo sobe o app com uma Nuvemshop e uma Meta simuladas e uma loja fictícia ("Pet Shop Demo": 22 clientes e cerca de 110 pedidos em 12 meses). Nada sai para a internet.
+
+Você precisa de Node 20+ e Docker:
+
+```bash
+git clone https://github.com/SabrineMaachado/Recompra_Certa.git
+cd Recompra_Certa
+docker compose up -d      # Postgres
+npm install
+npm run demo
+```
+
+Depois:
+1. Abra http://localhost:3000/auth/callback?code=demo. Isso simula a instalação do app e importa a loja.
+2. Em **2. Produtos**, clique em **Ligar todos os sugeridos**.
+3. Em **1. WhatsApp**, preencha `1234567890`, `9876543210` e `token-de-demonstracao-123`, clique em **Salvar e verificar** e ligue o envio.
+4. Em **4. Fila**, clique em **Rodar envio agora**.
+5. Abra o **celular simulado** em http://localhost:4002 para ver as mensagens. Toque no link, clique em **Pagar com Pix** e veja a venda em **5. Resultados**. Para testar o descadastro, toque em **Responder "SAIR"**.
+
+O demo usa o banco `recompra_demo` e o recria a cada execução. As capturas de tela estão em `docs/demo/`.
+
+## Como rodar (com credenciais reais)
 
 ```bash
 docker compose up -d          # Postgres local (ou use o seu)
